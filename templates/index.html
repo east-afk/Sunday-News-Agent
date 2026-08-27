@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunday News Agent</title>
+    <meta name="theme-color" content="#020617" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sunday" />
+    <link rel="manifest" href="/static/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Sunday News Agent</h1>
+        <p>Hands-free voice briefing.</p>
+      </header>
+
+      <section class="voice-panel">
+        <div class="pulse-wrap">
+          <div id="pulseOrb" class="pulse-orb" aria-hidden="true"></div>
+        </div>
+        <p id="voiceStatus" class="status">Starting assistant...</p>
+        <p class="hint">
+          Say <code>hey {{ assistant_name|lower }}</code>, then say
+          <code>news</code> or <code>news details</code>.
+        </p>
+        <div class="command-chips" aria-label="Supported commands">
+          <span class="chip">hey {{ assistant_name|lower }}</span>
+          <span class="chip">news</span>
+          <span class="chip">news details</span>
+          <span class="chip">thank you</span>
+        </div>
+        <div class="levels" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <p id="transcript" class="transcript"></p>
+      </section>
+
+      <section class="meta-panel">
+        <div class="meta-item">
+          <span class="meta-label">Mode</span>
+          <span id="modeValue" class="meta-value">Initializing</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Local Time</span>
+          <span id="clockValue" class="meta-value">--:--:--</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">System</span>
+          <span id="status" class="meta-value">Loading briefing cache...</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.SUNDAY_CATEGORIES = {{ categories | tojson }};
+      window.SUNDAY_ASSISTANT = {
+        assistantName: {{ assistant_name | tojson }},
+        wakePhrase: {{ wake_phrase | tojson }}
+      };
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

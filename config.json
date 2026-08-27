@@ -1,0 +1,75 @@
+{
+  "assistant_name": "Sunday",
+  "timezone": "Asia/Dhaka",
+  "wake_phrase": "what's going on today",
+  "snooze_minutes": 30,
+  "morning_prompt_hour": 9,
+  "morning_prompt_minute": 0,
+
+  "voice": {
+    "macos_voice": "Samantha",
+    "macos_rate": 185
+  },
+
+  "stt": {
+    "model": "base"
+  },
+
+  "local_keywords": ["bangladesh", "dhaka", "chittagong", "sylhet", "khulna", "rajshahi"],
+
+  "briefing": {
+    "max_total_items": 30,
+    "limits_per_category": {
+      "local": 5,
+      "world": 5,
+      "tech": 4,
+      "sports": 4,
+      "finance": 4,
+      "entertainment": 4,
+      "science": 2,
+      "health": 2
+    }
+  },
+
+  "feeds": {
+    "local": [
+      "https://news.google.com/rss/search?q=Bangladesh+news&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=Dhaka+news&hl=en-US&gl=US&ceid=US:en",
+      "https://www.thedailystar.net/news/bangladesh/rss.xml",
+      "https://www.thedailystar.net/frontpage/rss.xml"
+    ],
+    "world": [
+      "http://feeds.bbci.co.uk/news/world/rss.xml",
+      "https://www.aljazeera.com/xml/rss/all.xml",
+      "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    ],
+    "tech": [
+      "https://www.theverge.com/rss/index.xml",
+      "https://feeds.arstechnica.com/arstechnica/index",
+      "https://techcrunch.com/feed/"
+    ],
+    "sports": [
+      "https://www.espn.com/espn/rss/news",
+      "https://feeds.bbci.co.uk/sport/rss.xml?edition=uk",
+      "https://www.skysports.com/rss/12040"
+    ],
+    "finance": [
+      "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+      "https://www.ft.com/world?format=rss"
+    ],
+    "entertainment": [
+      "https://www.hollywoodreporter.com/t/news/feed/",
+      "https://variety.com/feed/",
+      "https://www.rollingstone.com/culture/culture-news/feed/"
+    ],
+    "science": [
+      "https://www.sciencedaily.com/rss/top/science.xml",
+      "https://www.newscientist.com/subject/science/feed/"
+    ],
+    "health": [
+      "https://www.medicalnewstoday.com/rss",
+      "https://www.sciencedaily.com/rss/health_medicine.xml"
+    ]
+  }
+}
